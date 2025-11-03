@@ -1,103 +1,103 @@
+/* eslint-disable @next/next/no-img-element */
+/* eslint-disable react/no-unescaped-entities */
+"use client";
+
 import Image from "next/image";
+import dynamic from "next/dynamic";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Poppins } from "next/font/google";
+import { useState } from "react";
+import MySkill from "./component/MySkills";
+import About from "./component/About";
+
+
+const Spline = dynamic(() => import("@splinetool/react-spline"), {
+  ssr: false,
+});
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const { scrollY } = useScroll();
+  const overlayOpacity = useTransform(scrollY, [0, 300], [0.6, 1]);
+  const [lang, setLang] = useState<"id" | "en">("id");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const handleToggle = () => {
+    setLang((prev) => (prev === "id" ? "en" : "id"));
+  };
+
+  return (
+    <div className={`w-full bg-[#161616] ${poppins.className}`}>
+      {/* ================= HERO ================= */}
+      <section className="relative h-screen">
+        <div className="sticky top-0 h-screen w-full">
+          <Spline
+            scene="https://prod.spline.design/dbNxZN-vOkX3I1mT/scene.splinecode"
+            className="absolute inset-0 w-full h-full"
+          />
+          <motion.div
+            className="absolute inset-0 bg-[#101010]"
+            style={{ opacity: overlayOpacity }}
+          />
+          <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+            <h5 className="text-[#D9083C] text-xl md:text-[23px] font-bold uppercase">
+              {lang === "id" ? "Selamat datang di" : "Welcome to"}{" "}
+              <span className="text-[#D9083C] font-bold">My Portfolio</span>
+            </h5>
+            <h1 className="text-gray-200 text-2xl md:text-[84px]">
+              {lang === "id"
+                ? "Saya Karunia Ibrahim.A"
+                : "I'm Karunia Ibrahim.A"}
+            </h1>
+            <div className="flex items-center gap-4 justify-center text-white text-sm md:text-xl font-semibold tracking-[0.2em] uppercase mt-4">
+              <p className="border-r px-4">UI/UX Designer</p>
+              <p>Frontend Developer</p>
+            </div>
+            <div className="mt-8 flex flex-col items-center gap-4">
+              <a className="scroll-smooth" href="#about">
+                <button className="px-6 py-3 bg-transparent border border-white text-white rounded-lg font-semibold shadow-lg transition-all duration-300 ease-in-out hover:bg-white hover:text-black hover:shadow-[0_10px_25px_rgba(255,255,255,0.4)] hover:-translate-y-1 hover:scale-105">
+                  {lang === "id" ? "Tentang Saya" : "More About Me"}
+                </button>
+              </a>
+
+              {/* SWITCH BAHASA */}
+              <div
+                className="relative inline-flex items-center cursor-pointer select-none mt-2"
+                onClick={handleToggle}
+              >
+                <span
+                  className={`text-sm font-semibold mr-3 transition-colors ${
+                    lang === "id" ? "text-[#D9083C]" : "text-gray-500"
+                  }`}
+                >
+                  INDONESIA
+                </span>
+
+                <div className="relative w-14 h-6 bg-[#222] rounded-full flex items-center px-1">
+                  <motion.div
+                    layout
+                    transition={{ type: "spring", stiffness: 700, damping: 30 }}
+                    className="w-4 h-4 bg-[#D9083C] rounded-full shadow-lg"
+                    animate={{ x: lang === "id" ? 0 : 32 }}
+                  />
+                </div>
+
+                <span
+                  className={`text-sm font-semibold ml-3 transition-colors ${
+                    lang === "en" ? "text-[#D9083C]" : "text-gray-500"
+                  }`}
+                >
+                  ENGLISH
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      
+      <About lang={lang} />
+      <div className="h-32 bg-[#121212]"></div>
+      <MySkill lang={lang}/>
     </div>
   );
 }
