@@ -2,18 +2,36 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 interface AboutProps {
   lang: "id" | "en";
 }
 
 export default function About({ lang }: AboutProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, {
+    once: false,
+    margin: "0px 0px -10% 0px", // mengurangi margin
+  });
+
   return (
-    <section
+    <motion.section
+      ref={ref}
       id="about"
       className="relative z-20 bg-[#121212] text-gray-200 md:pt-40 pb-20 px-6 flex flex-col gap-7"
+      initial={{ opacity: 0, y: 60 }} // menambahkan state awal
+      animate={{
+        opacity: isInView ? 1 : 0,
+        y: isInView ? 0 : 60,
+      }}
+      transition={{
+        duration: 0.5, // mengurangi durasi
+        ease: "easeInOut",
+      }}
     >
+      {/* TITLE */}
       <div className="max-w-4xl mx-auto text-center">
         <h5 className="text-2xl font-bold mb-6 text-[#D9083C]">
           {lang === "id" ? "Tentang Saya" : "About Me"}
@@ -23,22 +41,19 @@ export default function About({ lang }: AboutProps) {
         </h1>
       </div>
 
-      <div className="max-w-5xl mx-auto bg-[#1E1E1E] p-12 rounded-xl shadow-2xl">
+      {/* CARD */}
+      <div className="max-w-5xl mx-auto bg-[#1E1E1E] p-12 rounded-xl shadow-2xl overflow-hidden">
         <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
           <Image
             src="/image/571324836_17851169151574988_4247062578380281488_n.jpg"
             alt="Profile picture"
             width={200}
             height={200}
-            className="rounded-full object-cover"
+            className="rounded-full object-cover shadow-[0_0_25px_rgba(255,255,255,0.1)]"
           />
-          <motion.div
-            key={lang}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="w-full md:w-[60%] text-base md:text-lg leading-relaxed text-justify"
-          >
+
+          {/* isi tetap seperti aslinya */}
+          <div className="w-full md:w-[60%] text-base md:text-lg leading-relaxed text-justify">
             {lang === "id" ? (
               <>
                 Saya adalah siswa aktif di <b>SMK Madinatul Quran</b> jurusan{" "}
@@ -58,9 +73,9 @@ export default function About({ lang }: AboutProps) {
                 effectively both in teams and independently.
               </>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
