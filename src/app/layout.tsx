@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Github, Instagram, Linkedin } from "lucide-react"; // 👉 tambah ini
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +26,51 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#121212] text-gray-200`}
       >
         {children}
+
+        {/* 🌙 FOOTER */}
+        <footer className="flex flex-col-reverse gap-5 mt-20 py-8 border-t border-white/10 bg-[#121212] text-center">
+          <p className="text-sm text-gray-400">
+            © {new Date().getFullYear()} Karunia Ibrahim — Crafted with passion.
+          </p>
+
+          <div className="flex  justify-center gap-6 mt-4 text-gray-400">
+            {/* Instagram */}
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#D9083C] transition-colors"
+            >
+              <Instagram className="w-5 h-5" />
+              <span className="sr-only">Instagram</span>
+            </a>
+
+            {/* GitHub */}
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#D9083C] transition-colors"
+            >
+              <Github className="w-5 h-5" />
+              <span className="sr-only">GitHub</span>
+            </a>
+
+            {/* LinkID (LinkedIn) */}
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#D9083C] transition-colors"
+            >
+              <Linkedin className="w-5 h-5" />
+              <span className="sr-only">LinkedIn</span>
+            </a>
+          </div>
+        </footer>
       </body>
     </html>
   );

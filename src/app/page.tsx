@@ -9,7 +9,7 @@ import "aos/dist/aos.css";
 
 import MySkill from "./component/MySkills";
 import About from "./component/About";
-import ParticlesBG from "./component/ParticlesBG"; // 🚀 Import baru
+import AuroraBG from "./component/AuroraBG"; // 🌌 AURORA IMPORT
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
 
@@ -32,7 +32,6 @@ export default function Home() {
       easing: "ease-in-out",
     });
 
-    // 🧹 Hapus hash dari URL (#about, #skills, dll)
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname);
     }
@@ -53,8 +52,10 @@ export default function Home() {
       {/* ================= HERO ================= */}
       <section className="relative h-screen overflow-hidden">
         <div className="sticky top-0 h-screen w-full">
-          {/* ✨ Particles Background */}
-          {isVisible && <ParticlesBG />}
+
+
+          {/* 🌌 Aurora Effect (merah → putih → merah) */}
+          <AuroraBG />
 
           {/* Overlay Gradient */}
           <motion.div
@@ -68,11 +69,13 @@ export default function Home() {
               {lang === "id" ? "Selamat datang di" : "Welcome to"}{" "}
               <span className="text-[#D9083C] font-bold">My Portfolio</span>
             </h5>
+
             <h1 className="text-gray-200 text-2xl md:text-[84px]">
               {lang === "id"
                 ? "Saya Karunia Ibrahim.A"
                 : "I'm Karunia Ibrahim.A"}
             </h1>
+
             <div className="flex items-center gap-4 justify-center text-white text-sm md:text-xl font-semibold tracking-[0.2em] uppercase mt-4">
               <p className="border-r px-4">UI/UX Designer</p>
               <p>Frontend Developer</p>
