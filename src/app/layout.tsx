@@ -26,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#121212] text-gray-200`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-[#0B1A2A] antialiased text-gray-200`}
       >
         {children}
 
@@ -39,10 +39,10 @@ export default function RootLayout({
           <div className="flex  justify-center gap-6 mt-4 text-gray-400">
             {/* Instagram */}
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/karunia.ibra/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#D9083C] transition-colors"
+              className="hover:text-[#DCB13C] transition-colors"
             >
               <Instagram className="w-5 h-5" />
               <span className="sr-only">Instagram</span>
@@ -50,10 +50,10 @@ export default function RootLayout({
 
             {/* GitHub */}
             <a
-              href="https://github.com/"
+              href="https://github.com/Krunia101"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#D9083C] transition-colors"
+              className="hover:text-[#DCB13C] transition-colors"
             >
               <Github className="w-5 h-5" />
               <span className="sr-only">GitHub</span>
@@ -61,10 +61,10 @@ export default function RootLayout({
 
             {/* LinkID (LinkedIn) */}
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/karunia-ibrahim-884320326/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#D9083C] transition-colors"
+              className="hover:text-[#DCB13C] transition-colors"
             >
               <Linkedin className="w-5 h-5" />
               <span className="sr-only">LinkedIn</span>

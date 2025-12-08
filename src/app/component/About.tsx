@@ -20,7 +20,7 @@ export default function About({ lang }: AboutProps) {
     <motion.section
       ref={ref}
       id="about"
-      className="relative z-20 bg-[#121212] text-gray-200 md:pt-40 pb-20 px-6 flex flex-col gap-7"
+      className="relative z-20 bg-transparent text-gray-200 md:pt-40 pb-20 px-6 flex flex-col gap-7"
       initial={{ opacity: 0, y: 60 }} // menambahkan state awal
       animate={{
         opacity: isInView ? 1 : 0,
@@ -33,16 +33,16 @@ export default function About({ lang }: AboutProps) {
     >
       {/* TITLE */}
       <div className="max-w-4xl mx-auto text-center">
-        <h5 className="text-2xl font-bold mb-6 text-[#D9083C]">
+        <h5 className="text-2xl font-bold mb-6 text-[#DCB13C]">
           {lang === "id" ? "Tentang Saya" : "About Me"}
         </h5>
-        <h1 className="text-4xl font-semibold mb-10">
+        <h1 className="text-4xl text-[#F3F4F5] font-semibold mb-10">
           {lang === "id" ? "Sedikit tentang saya." : "Here's a bit about me."}
         </h1>
       </div>
 
       {/* CARD */}
-      <div className="max-w-5xl mx-auto bg-[#1E1E1E] p-12 rounded-xl shadow-2xl overflow-hidden">
+      <div className="max-w-5xl mx-auto bg-[#2C3E55] p-12 rounded-xl shadow-2xl overflow-hidden">
         <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
           <Image
             src="/image/571324836_17851169151574988_4247062578380281488_n.jpg"

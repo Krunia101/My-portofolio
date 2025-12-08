@@ -46,7 +46,7 @@ export default function Certificate({ lang }: { lang: "id" | "en" }) {
   }, [selectedCert]);
 
   const modal = selectedCert && (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-[9999] p-4 overflow-y-auto flex justify-center items-center">
+    <div className="fixed inset-0 bg-transparent  backdrop-blur-md z-[9999] p-4 overflow-y-auto flex justify-center items-center">
       <div
         className="relative bg-[#1E1E1E] rounded-2xl shadow-2xl p-5 w-full max-w-2xl flex flex-col gap-4 animate-[modal-slide-up_0.3s_ease-out] max-h-[90vh] overflow-y-auto"
       >
@@ -89,7 +89,7 @@ export default function Certificate({ lang }: { lang: "id" | "en" }) {
             href={selectedCert.file}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-sm font-semibold px-5 py-2 border border-[#D9083C] rounded-md text-[#D9083C] transition-all duration-500 hover:bg-[#D9083C] hover:text-white"
+            className="inline-block text-sm font-semibold px-5 py-2 border border-[#DCB13C] rounded-md text-[#DCB13C] transition-all duration-500 hover:bg-[#D9083C] hover:text-white"
           >
             {t[lang].view}
           </a>
@@ -101,11 +101,11 @@ export default function Certificate({ lang }: { lang: "id" | "en" }) {
   return (
     <section
       id="certificate"
-      className="relative z-20 bg-[#121212] text-gray-200 py-24 px-6 flex flex-col gap-16"
+      className="relative z-20 bg-transparent text-gray-200 py-24 px-6 flex flex-col gap-16"
       data-aos="fade-up"
     >
       <div className="max-w-5xl mx-auto text-center">
-        <h5 className="text-2xl font-bold mb-4 text-[#D9083C] tracking-wide">
+        <h5 className="text-2xl font-bold mb-4 text-[#DCB13C] tracking-wide">
           {t[lang].title}
         </h5>
         <h2 className="text-3xl font-semibold mb-12 text-gray-100">
@@ -120,9 +120,9 @@ export default function Certificate({ lang }: { lang: "id" | "en" }) {
             key={i}
             data-aos="zoom-in"
             data-aos-delay={i * 100}
-            className="relative bg-[#1E1E1E] rounded-xl shadow-lg flex flex-col items-center overflow-hidden group w-full h-[280px] sm:h-[340px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:scale-[1.05] hover:shadow-[0_0_25px_rgba(217,8,60,0.35)]"
+            className="relative bg-[#2C3E55] rounded-xl shadow-lg flex flex-col items-center overflow-hidden group w-full h-[280px] sm:h-[340px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:scale-[1.05] hover:shadow-[0_0_25px_rgba(217,8,60,0.35)]"
           >
-            <div className="w-full h-[180px] flex items-center justify-center bg-[#181818]">
+            <div className="w-full h-[180px] flex items-center justify-center bg-[#2C3E55]">
               {cert.type === "image" ? (
                 <img
                   src={cert.file}
@@ -146,7 +146,7 @@ export default function Certificate({ lang }: { lang: "id" | "en" }) {
               </p>
               <button
                 onClick={() => setSelectedCert(cert)}
-                className="text-sm font-semibold px-4 py-2 border border-[#D9083C] rounded-md text-[#D9083C] transition-all duration-500 hover:bg-[#D9083C] hover:text-white"
+                className="text-sm font-semibold px-4 py-2 border border-[#DCB13C] rounded-md text-[#DCB13C] transition-all duration-500 hover:bg-[#DCB13C] hover:text-white"
               >
                 {t[lang].view}
               </button>

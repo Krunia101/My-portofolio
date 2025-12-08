@@ -59,10 +59,10 @@ export default function MySkills({ lang }: MySkillsProps) {
   return (
     <section
       id="skills"
-      className="relative z-20 bg-[#121212] text-gray-200 py-24 px-6 flex flex-col gap-16"
+      className="relative z-20 bg-transparent text-gray-200 py-24 px-6 flex flex-col gap-16"
     >
       <div className="max-w-5xl mx-auto text-center">
-        <h5 className="text-4xl font-bold mb-4 text-[#D9083C] tracking-wide">
+        <h5 className="text-4xl font-bold mb-4 text-[#DCB13C] tracking-wide">
           {translations[lang].title}
         </h5>
         <h2 className="text-3xl font-semibold mb-12 text-gray-100">
@@ -88,7 +88,7 @@ function SkillGrid({
 }) {
   return (
     <div className="max-w-6xl mx-auto w-full" data-aos="fade-up">
-      <h3 className="text-[#D9083C] font-semibold text-center text-3xl mb-8 tracking-wide">
+      <h3 className="text-[#DCB13C] font-semibold text-center text-3xl mb-8 tracking-wide">
         {title}
       </h3>
 
@@ -102,7 +102,7 @@ function SkillGrid({
               data-aos="zoom-in"
               data-aos-delay={i * 100}
               className="
-                relative bg-[#1E1E1E]
+                relative bg-[#2C3E55]
                 /* UPDATE: Padding dikurangi di mobile */
                 rounded-xl p-4 sm:p-8 shadow-lg 
                 flex flex-col items-center justify-center gap-2 sm:gap-4
@@ -120,7 +120,7 @@ function SkillGrid({
             >
               {/* shimmer looping */}
               <div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-[#D9083C]/20 to-transparent 
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-[#DCB13C]/20 to-transparent 
                 w-[55%] h-full skew-x-[25deg] pointer-events-none animate-shimmer-loop"
                 style={{ animationDelay: `${i * 0.8}s` }}
               />
@@ -136,7 +136,7 @@ function SkillGrid({
                   drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]
                   transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
                   group-hover:drop-shadow-[0_0_25px_rgba(217,8,60,0.5)]
-                  group-hover:text-[#D9083C]
+                  group-hover:text-[#DCB13C]
                 "
               />
               <p
@@ -144,7 +144,7 @@ function SkillGrid({
                   /* UPDATE: Ukuran teks dikurangi di mobile */
                   text-sm sm:text-lg text-center font-medium text-gray-300
                   transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
-                  group-hover:text-[#D9083C]
+                  group-hover:text-[#DCB13C]
                 "
               >
                 {skill.name}
